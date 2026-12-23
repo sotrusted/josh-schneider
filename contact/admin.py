@@ -4,9 +4,9 @@ from .models import ContactMessage, MailingListSubscriber
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ('name', 'email', 'subject', 'created_at', 'is_read')
-    list_editable = ('is_read',)
-    list_filter = ('is_read',)
+    list_display = ('name', 'email', 'subject', 'created_at', 'is_read', 'is_spam')
+    list_editable = ('is_read', 'is_spam')
+    list_filter = ('is_spam', 'is_read')
     search_fields = ('name', 'email', 'subject', 'message')
     readonly_fields = ('name', 'email', 'subject', 'message', 'created_at')
 

@@ -6,8 +6,8 @@ from django.shortcuts import render
 from .forms import ContactForm, MailingListForm
 from .models import ContactMessage, MailingListSubscriber
 
-# Hidden field that people never see; bots that fill it in are dropped silently
-HONEYPOT_FIELD = 'website'
+# Hidden field that people never see. Named so autofill leaves it alone; bots fill it anyway
+HONEYPOT_FIELD = 'hp_check'
 
 CONTACT_LIMIT = 3          # messages per IP per window
 SUBSCRIBE_LIMIT = 5        # sign-ups per IP per window
@@ -28,10 +28,14 @@ def contact_submit(request):
     if request.method != 'POST':
         return HttpResponse(status=405)
 
+    form = ContactForm(request.POST)
+
     if request.POST.get(HONEYPOT_FIELD):
+        # Keep it flagged as spam, without emailing, and let the bot think it worked
+        if form.is_valid() and not _rate_limited(request, 'contact', CONTACT_LIMIT):
+            ContactMessage.objects.create(**form.cleaned_data, is_spam=True)
         return render(request, 'partials/contact_success.html')
 
-    form = ContactForm(request.POST)
     if form.is_valid():
         if _rate_limited(request, 'contact', CONTACT_LIMIT):
             form.add_error(None, 'Too many messages sent. Please try again later.')
