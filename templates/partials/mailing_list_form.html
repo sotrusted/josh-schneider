@@ -4,6 +4,10 @@
   hx-swap="outerHTML"
   class="space-y-4">
   {% csrf_token %}
+  <div style="position:absolute;left:-9999px;" aria-hidden="true">
+    <label for="id_website_ml">Leave this field empty</label>
+    <input type="text" name="website" id="id_website_ml" tabindex="-1" autocomplete="off">
+  </div>
 
   <div>
     <label for="id_ml_name" class="block text-xs tracking-widest uppercase text-neutral-500 mb-2">Name</label>

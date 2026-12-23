@@ -5,10 +5,14 @@
   hx-indicator="#contact-spinner"
   class="space-y-5">
   {% csrf_token %}
+  <div style="position:absolute;left:-9999px;" aria-hidden="true">
+    <label for="id_website">Leave this field empty</label>
+    <input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off">
+  </div>
 
   {% if form.errors %}
   <div class="text-sm text-red-400 border border-red-900 bg-red-950/30 px-4 py-3">
-    Please correct the errors below.
+    {% if form.non_field_errors %}{{ form.non_field_errors|join:" " }}{% else %}Please correct the errors below.{% endif %}
   </div>
   {% endif %}
 

@@ -109,6 +109,15 @@ EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
 CONTACT_EMAIL = env('CONTACT_EMAIL')
 
+# File cache so the contact form rate limit is shared by all gunicorn workers
+import tempfile as _tempfile
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': _os.path.join(_tempfile.gettempdir(), 'joshsite_cache'),
+    }
+}
+
 # TinyMCE — clean config for non-technical users
 TINYMCE_DEFAULT_CONFIG = {
     'theme': 'silver',
